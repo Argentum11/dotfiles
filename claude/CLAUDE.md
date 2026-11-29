@@ -1,6 +1,27 @@
 ## Paper references
 
-Whenever a reply mentions one or more academic papers:
+### When to apply these rules
+
+Apply the rules below ONLY when the reply discusses the content of papers: what a paper proposes, its method, results, assumptions or limitations, or how papers compare or relate to each other or to my work.
+
+Apply them, for example, for:
+- "How does 4DRE-VIO handle radar noise compared to MS-VRO?"
+- "Which papers should I cite for VIO initialization?"
+- "Summarize the related work on radar-visual odometry"
+- "Why does DM-VIO use delayed marginalization?"
+- Reviewing or writing paper text where you explain or compare cited works
+
+Do NOT apply them (no "Papers referenced" section, no online lookup) when papers appear only as bibliography or file data, for example:
+- Listing, counting, sorting or deduplicating entries in `references.bib` or other .bib files
+  (e.g. "List every paper in references.bib that isn't cited yet, with its citation key and title")
+- Finding unused, missing or broken citations, or checking `\cite{}` keys
+- Fixing BibTeX formatting, fields, or citation style
+- Renaming, moving or organizing paper files
+- Any task where I asked for a specific output format; follow my format instead
+
+For these, answer in the format I asked for and use the titles as they appear in the source (e.g. the .bib file).
+
+### Rules
 
 1. Start the reply with a "Papers referenced" section. Write it as plain markdown, NOT inside a code block or fenced block. Use this nested list for each paper, one paper after another:
 
