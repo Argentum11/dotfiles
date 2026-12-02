@@ -54,3 +54,9 @@ For these, answer in the format I asked for and use the titles as they appear in
 - After that, read and search the .txt only with the Read tool
   (in chunks if it is long). Never run python, grep, sed or other
   Bash commands on the same paper again.
+
+## File storage rules
+- Scratch and test files can go in /tmp as usual; no need to keep them.
+- Any file you want me to look at or review must also be saved to
+  ~/claude-review/<YYYY-MM-DD>-<topic>/,
+  and give me that path in the conversation, not the /tmp path.

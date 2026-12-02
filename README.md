@@ -16,5 +16,6 @@ source ~/.zshrc
 
 # 4. Install global Claude Code instructions
 mkdir -p ~/.claude
+mkdir -p ~/claude-review
 cp ./claude/CLAUDE.md ~/.claude/
 ```
