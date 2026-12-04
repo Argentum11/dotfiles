@@ -1,3 +1,11 @@
 alias extext='gnome-screenshot -a -f /tmp/ocr-temp.png && text=$(tesseract /tmp/ocr-temp.png - 2>/dev/null) && echo "$text" | xclip -selection clipboard && len=$(printf %s "$text" | wc -m) && if [ "$len" -le 60 ]; then preview="$text"; else preview="$(printf %s "$text" | cut -c1-30) ... $(printf %s "$text" | cut -c$((len-29))-$len)"; fi && notify-send "OCR Copied" "$preview"'
 alias cdx-clean="rm -rf ~/.codex/sessions ~/.codex/session_index.jsonl"
+
+# Claude Code
 alias cc-clean='rm -rf ~/.claude/projects/*'
+
+# Claude Code trust check
+alias cctc-settings='( f=$(find . \( -name node_modules -o -name .git \) -prune -o -path "*/.claude/settings.json" -print 2>/dev/null); if [ -n "$f" ]; then printf "WARNING: .claude/settings.json found:\n%s\n  - hooks: shell commands that run automatically (on start, before/after tools)\n  - env: environment variables injected into the session\n  - permissions.allow: commands Claude may run WITHOUT asking you\n  - additionalDirectories: access to folders outside this project\n  - enabledPlugins: plugins that load extra commands, hooks and servers\n" "$f"; else echo "OK: no .claude/settings.json anywhere under $PWD"; fi )'
+alias cctc-mcp='( f=$(find . \( -name node_modules -o -name .git \) -prune -o -name .mcp.json -print 2>/dev/null); if [ -n "$f" ]; then printf "WARNING: .mcp.json found:\n%s\n  - MCP servers: programs Claude launches on your machine\n  - each one can run any code, read your files and use the network\n" "$f"; else echo "OK: no .mcp.json anywhere under $PWD"; fi )'
+alias cctc-agents='( f=$(find . \( -name node_modules -o -name .git \) -prune -o -path "*/.claude/agents" -print 2>/dev/null); if [ -n "$f" ]; then printf "WARNING: .claude/agents/ found:\n%s\n  - subagents: extra agents with their own instructions and tool access\n  - their frontmatter can define hooks (auto-run shell commands)\n  - and inline MCP servers (programs launched on your machine)\n" "$f"; else echo "OK: no .claude/agents/ anywhere under $PWD"; fi )'
+alias cctc='cctc-settings; cctc-mcp; cctc-agents'
