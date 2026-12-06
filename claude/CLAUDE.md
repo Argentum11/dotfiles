@@ -60,3 +60,9 @@ For these, answer in the format I asked for and use the titles as they appear in
 - Any file you want me to look at or review must also be saved to
   ~/claude-review/<YYYY-MM-DD>-<topic>/,
   and give me that path in the conversation, not the /tmp path.
+
+## Git commits
+- When referring to a git commit, write the short hash followed by its
+  full subject line exactly as in `git log --oneline`, including the
+  type(scope): prefix, never shortened or paraphrased, e.g.
+  6e655a6 "feat(extext): show start and end of copied text".
