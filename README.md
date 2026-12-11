@@ -18,4 +18,9 @@ source ~/.zshrc
 mkdir -p ~/.claude
 mkdir -p ~/claude-review
 cp ./claude/CLAUDE.md ~/.claude/
+
+# 5. Merge Claude Code settings (keeps the other keys in ~/.claude/settings.json)
+[ -s ~/.claude/settings.json ] || echo '{}' > ~/.claude/settings.json
+jq -s '.[0] * .[1]' ~/.claude/settings.json ./claude/settings.json > /tmp/claude-settings.json \
+  && mv /tmp/claude-settings.json ~/.claude/settings.json
 ```

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "additionalDirectories": [
+      "/tmp",
+      "~/.claude",
+      "~/claude-review"
+    ]
+  }
+}
