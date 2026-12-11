@@ -24,7 +24,7 @@ repo:
 
 ```bash
 mkdir -p ~/.config/Code/User
-touch ~/.config/Code/User/settings.json
+[ -s ~/.config/Code/User/settings.json ] || echo '{}' > ~/.config/Code/User/settings.json
 jq -s '.[0] * .[1]' ~/.config/Code/User/settings.json ./vscode/settings.json > /tmp/vscode-settings.json \
   && mv /tmp/vscode-settings.json ~/.config/Code/User/settings.json
 ```
